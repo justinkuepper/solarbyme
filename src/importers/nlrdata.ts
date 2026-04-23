@@ -2,6 +2,7 @@ import ExcelJS from "exceljs";
 import { z } from "zod";
 import { db } from "../db/client";
 import { datasets, projects } from "../db/schema";
+import { logger } from "../logger";
 
 const BATCH_SIZE = 500;
 
@@ -40,7 +41,9 @@ export async function importSheet({
     if (!res.ok)
       throw new Error(`fetch failed: ${res.status} ${res.statusText}`);
     const buf = Buffer.from(await res.arrayBuffer());
-    await workbook.xlsx.load(buf as unknown as Parameters<typeof workbook.xlsx.load>[0]);
+    await workbook.xlsx.load(
+      buf as unknown as Parameters<typeof workbook.xlsx.load>[0],
+    );
   } else {
     await workbook.xlsx.readFile(source);
   }
@@ -104,18 +107,18 @@ export async function importSheet({
 if (require.main === module) {
   const [source, sheetName] = process.argv.slice(2);
   if (!source || !sheetName) {
-    console.error(
+    logger.error(
       "usage: tsx src/importers/nlrdata.ts <path-or-url> <sheetName>",
     );
     process.exit(1);
   }
   importSheet({ source, sheetName })
     .then((result) => {
-      console.log(JSON.stringify(result, null, 2));
+      logger.info(result, "import complete");
       process.exit(0);
     })
     .catch((err) => {
-      console.error(err);
+      logger.error({ err }, "import failed");
       process.exit(1);
     });
 }

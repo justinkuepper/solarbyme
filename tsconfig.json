@@ -8,7 +8,14 @@
     "esModuleInterop": true,
     "strict": true,
     "forceConsistentCasingInFileNames": true,
-    "skipLibCheck": true,
+    "skipLibCheck": true
   },
-  "exclude": ["dist", "node_modules", "drizzle.config.ts"],
+  "include": ["src/**/*"],
+  "exclude": [
+    "dist",
+    "node_modules",
+    "drizzle.config.ts",
+    "tests",
+    "vitest.config.ts"
+  ]
 }
