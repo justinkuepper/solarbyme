@@ -18,21 +18,39 @@ SolarBy.Me connects interested consumers with community solar operators. Using p
 - Node 25.9.0
 - Postgres 18, running locally or reachable via `DATABASE_URL`
 
-**Setup:**
+### Backend (API)
 
 ```bash
-cp .env.example .env       # then fill in DATABASE_URL and PORT
+cp .env.example .env       # then fill in DATABASE_URL and PORT (e.g. 3001)
 npm install
 npm run db:migrate         # apply Drizzle migrations
-npm run dev                # starts the API on http://localhost:3000
+npm run dev                # starts the API on http://localhost:$PORT
 ```
 
-GraphQL endpoint: `http://localhost:3000/graphql`
+GraphQL endpoint: `http://localhost:$PORT/graphql`
+
+`CORS_ORIGIN` defaults to `http://localhost:5173` (the Vite dev server). Override it in `.env` if the frontend runs elsewhere.
 
 **Running the importer:**
 
 ```bash
 npx tsx src/importers/nlrdata.ts path/to/file.xlsx SheetName
+```
+
+### Frontend (web)
+
+The React + Vite app lives in `web/` and talks to the GraphQL endpoint above.
+
+```bash
+cd web
+npm install
+npm run dev                # starts Vite on http://localhost:5173
+```
+
+The client reads `VITE_GRAPHQL_URL` and falls back to `http://localhost:3001/graphql`. If your backend runs on a different port, create `web/.env.local`:
+
+```
+VITE_GRAPHQL_URL=http://localhost:3001/graphql
 ```
 
 ## Project layout
@@ -52,6 +70,8 @@ src/
     schema.ts        composed types + queries
     types/           one file per GraphQL type
 drizzle.config.ts    drizzle-kit config
+
+web/                 React + Vite frontend (map UI, urql client)
 ```
 
 ## Status

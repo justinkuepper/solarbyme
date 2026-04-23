@@ -1,4 +1,11 @@
-import { pgTable, serial, text, integer, timestamp } from "drizzle-orm/pg-core";
+import {
+  pgTable,
+  serial,
+  text,
+  integer,
+  timestamp,
+  doublePrecision,
+} from "drizzle-orm/pg-core";
 
 export const datasets = pgTable("datasets", {
   id: serial("id").primaryKey(),
@@ -14,6 +21,8 @@ export const projects = pgTable("projects", {
   utility: text("utility").notNull(),
   city: text("city").notNull(),
   state: text("state").notNull(),
+  latitude: doublePrecision("latitude"),
+  longitude: doublePrecision("longitude"),
   datasetId: integer("dataset_id")
     .references(() => datasets.id)
     .notNull(),

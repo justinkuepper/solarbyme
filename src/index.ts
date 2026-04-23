@@ -1,3 +1,4 @@
+import cors from "cors";
 import express, { Application, Request, Response } from "express";
 import { createYoga } from "graphql-yoga";
 import pinoHttp from "pino-http";
@@ -8,6 +9,7 @@ import { logger } from "./logger";
 
 const app: Application = express();
 
+app.use(cors({ origin: env.CORS_ORIGIN }));
 app.use(pinoHttp({ logger }));
 app.use(express.json());
 

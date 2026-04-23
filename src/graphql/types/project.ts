@@ -12,6 +12,8 @@ export const ProjectType = builder.objectRef<Project>("Project").implement({
     utility: t.exposeString("utility"),
     city: t.exposeString("city"),
     state: t.exposeString("state"),
+    latitude: t.exposeFloat("latitude", { nullable: true }),
+    longitude: t.exposeFloat("longitude", { nullable: true }),
     createdAt: t.string({
       resolve: (p) => p.createdAt.toISOString(),
     }),
